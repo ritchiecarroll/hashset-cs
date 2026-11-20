@@ -3,6 +3,8 @@
 
 namespace go.github.com.ritchiecarroll;
 
+using static hashset_package;
+
 partial class hashset_package {
 
 partial struct HashSet<T> /*map[T, EmptyStruct]*/;
@@ -12,6 +14,8 @@ public static HashSet<T> NewHashSet<T>(slice<T> items) {
     hs.UnionWith(items);
     return hs;
 }
+
+} partial class hashsetᴛHashSet {
 
 public static bool Add<T>(this HashSet<T> hs, T item) {
     if (hs.Contains(item)) {
@@ -254,4 +258,4 @@ public static bool IsProperSupersetOfSet<T>(this HashSet<T> hs, HashSet<T> other
     return true;
 }
 
-} // end hashset_package
+} // end hashsetᴛHashSet
