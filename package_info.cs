@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.ritchiecarroll.hashset_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -49,10 +52,12 @@ using static go.github.com.ritchiecarroll.hashset_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/ritchiecarroll/hashset@v1.0.0/hashset.go", "hashset.cs", "AAs0goKCyoKCpoKqgoKCpqyClIKCuKyCqIKqgoKqgoKUgoKmqIKCvIKqgqqChIKmgoLOgqqGgqaCgqaCgs6CgryCrIKsgoKmgoK4roKCpoKCuK6CqoKqhIKogqaCgriugqyEgqqCpoKCuKyCqoSCqIKmgoK4roKshIKogqqCpoKCuA==")]
+[assembly: GoPositionMap("github.com/ritchiecarroll/hashset@v1.0.0/hashset.go", "hashset.cs", "AAk0goKCqqKCpoKqooKCpqyClKKCuKyCqIKqgoKqgoKUgoKmqIKivIKqgqqChIKmooLOgqqGgqaCgqaigs6CgryCrIKsgoKmgoK4roKCpoKCuK6CqoKqhIKogqaCgriugqyEgqqCpoKCuKyCqoSCqIKmgoK4roKshIKogqqCpoKCuA==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.ritchiecarroll;
+
+using static go.github.com.ritchiecarroll.hashset_package;
 
 [GoPackage("hashset", ImportPath = "github.com/ritchiecarroll/hashset")]
 public static partial class hashset_package
@@ -84,5 +89,41 @@ public static partial class hashset_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(hashset_package.HashSet<>)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class hashsetᴛHashSet;
+[GoMethodHost(typeof(hashset_package.HashSet<>)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class hashsetᴛHashSet;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class hashsetᴛHashSet {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Add<T>(this HashSet<T> hs, T item) => hashset_package.Add⁔<T>(hs, item);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Remove<T>(this HashSet<T> hs, T item) => hashset_package.Remove⁔<T>(hs, item);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint RemoveWhere<T>(this HashSet<T> hs, Func<T, bool> predicate) => hashset_package.RemoveWhere⁔<T>(hs, predicate);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsEmpty<T>(this HashSet<T> hs) => hashset_package.IsEmpty⁔<T>(hs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Clear<T>(this HashSet<T> hs) => hashset_package.Clear⁔<T>(hs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Contains<T>(this HashSet<T> hs, T item) => hashset_package.Contains⁔<T>(hs, item);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<T> Keys<T>(this HashSet<T> hs) => hashset_package.Keys⁔<T>(hs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ExceptWith<T>(this HashSet<T> hs, slice<T> other) => hashset_package.ExceptWith⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void ExceptWithSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.ExceptWithSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SymmetricExceptWith<T>(this HashSet<T> hs, slice<T> other) => hashset_package.SymmetricExceptWith⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SymmetricExceptWithSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.SymmetricExceptWithSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void IntersectWith<T>(this HashSet<T> hs, slice<T> other) => hashset_package.IntersectWith⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void IntersectWithSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.IntersectWithSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void UnionWith<T>(this HashSet<T> hs, slice<T> other) => hashset_package.UnionWith⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void UnionWithSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.UnionWithSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool SetEquals<T>(this HashSet<T> hs, slice<T> other) => hashset_package.SetEquals⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool SetEqualsSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.SetEqualsSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Overlaps<T>(this HashSet<T> hs, slice<T> other) => hashset_package.Overlaps⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool OverlapsSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.OverlapsSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSubsetOf<T>(this HashSet<T> hs, slice<T> other) => hashset_package.IsSubsetOf⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSubsetOfSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.IsSubsetOfSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsProperSubsetOf<T>(this HashSet<T> hs, slice<T> other) => hashset_package.IsProperSubsetOf⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsProperSubsetOfSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.IsProperSubsetOfSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSupersetOf<T>(this HashSet<T> hs, slice<T> other) => hashset_package.IsSupersetOf⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsSupersetOfSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.IsSupersetOfSet⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsProperSupersetOf<T>(this HashSet<T> hs, slice<T> other) => hashset_package.IsProperSupersetOf⁔<T>(hs, other);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsProperSupersetOfSet<T>(this HashSet<T> hs, HashSet<T> other) => hashset_package.IsProperSupersetOfSet⁔<T>(hs, other);
+}
+// </MethodForwarders>
