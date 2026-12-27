@@ -57,6 +57,7 @@ runnable examples are not run. The tests have not been compared on Windows or ma
 | | |
 |:--|:--|
 | Go module | `github.com/ritchiecarroll/hashset` v1.0.0 |
+| Checksum | `h1:PImqeJq5qbarFfta6ZMXRXozT8qhfW4h4WTZ2VY0WuY=` |
 | NuGet package | 1.0.0.7, from the tag [nuget-1.0.0.7](https://github.com/ritchiecarroll/hashset-cs/tree/nuget-1.0.0.7) |
 | go2cs | 1.26.12.1 |
 | Go standard library | Go 1.26.12 |
