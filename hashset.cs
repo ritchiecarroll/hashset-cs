@@ -67,7 +67,7 @@ internal static slice<T> Keys⁔<T>(/*this*/ HashSet<T> hs) {
     nint i = 0;
 
     foreach (var (k, _) in hs) {
-        keys[i] = k.ΔCopy();
+        assign(ref keys[i], k);
         i++;
     }
 

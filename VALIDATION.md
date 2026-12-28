@@ -9,7 +9,7 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/ritchiecarroll/hashset` | 37 | 0 | `sha256-02718080e283a9c677220b95e3ace9978948edc0f4c58b0f541638cb783859ec` | [index.md](index.md) |
+| `github.com/ritchiecarroll/hashset` | 37 | 0 | `sha256-65f2beaa654a703005c8832b48f1ed4ba41b7e96725ca736152761795554e55c` | [index.md](index.md) |
 
 **Total: 37 matched · 0 disclosed** across 1 package(s).
 
